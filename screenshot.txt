@@ -1,0 +1,16 @@
+<?php
+/**
+ * Placeholder for screenshot.png
+ * 
+ * IMPORTANT: WordPress.org requires a screenshot.png file (1200x900px)
+ * 
+ * Create a screenshot.png file with these dimensions:
+ * - Width: 1200px
+ * - Height: 900px
+ * - Format: PNG
+ * 
+ * The screenshot should show a preview of your theme design.
+ * You can use a screenshot from your local development or create a mockup.
+ * 
+ * Place this file at: wp-content/themes/woosingle/screenshot.png
+ */
