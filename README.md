@@ -1,3 +1,1 @@
-# mini-woo-store
-# mini-woo-store
-# mini-woo-store
+# Mini Woo Store

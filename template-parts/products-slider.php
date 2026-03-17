@@ -55,30 +55,48 @@ $products = new WP_Query([
                             </div>
 
                             <div class="product-card__content">
-                                <?php
-                                $product_cats = get_the_terms($product->get_id(), "product_cat");
-                                if ($product_cats && !is_wp_error($product_cats)):
-                                    $category = reset($product_cats); ?>
-                                    <span class="product-card__category"><?php echo esc_html($category->name); ?></span>
-                                <?php
-                                endif;
-                                ?>
-
                                 <h3 class="product-card__title">
-                                    <a href="<?php echo esc_url(get_permalink()); ?>">
-                                        <?php echo esc_html($product->get_name()); ?>
-                                    </a>
+                                    <?php echo esc_html($product->get_name()); ?>
                                 </h3>
+                                <p class="product-card__desc">
+                                    <?php
+                                    $short_desc = $product->get_short_description();
+                                    if ($short_desc) {
+                                        echo wp_kses_post(wp_trim_words($short_desc, 15, "..."));
+                                    } else {
+                                        esc_html_e("Premium quality product for your needs.", "woosingle");
+                                    }
+                                    ?>
+                                </p>
                                 <div class="product-card__price">
                                     <?php echo wp_kses_post($product->get_price_html()); ?>
                                 </div>
-                                <button
-                                    class="product-card__btn js-product-quick-view"
-                                    data-product-id="<?php echo esc_attr($product->get_id()); ?>"
-                                    aria-label="<?php esc_attr_e("View Product", "woosingle"); ?>"
-                                >
-                                    <?php esc_html_e("View Product", "woosingle"); ?>
-                                </button>
+                                <div class="product-card__actions">
+                                    <button
+                                        class="product-card__btn product-card__btn--view js-product-quick-view"
+                                        data-product-id="<?php echo esc_attr($product->get_id()); ?>"
+                                        aria-label="<?php esc_attr_e("View", "woosingle"); ?>"
+                                    >
+                                        <?php esc_html_e("View", "woosingle"); ?>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </button>
+
+                                    <button
+                                        class="product-card__btn product-card__btn--cart js-add-to-cart"
+                                        data-product-id="<?php echo esc_attr($product->get_id()); ?>"
+                                        aria-label="<?php esc_attr_e("Add to Cart", "woosingle"); ?>"
+                                    >
+                                        <?php esc_html_e("Add to Cart", "woosingle"); ?>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+                                            <circle cx="9" cy="21" r="1"></circle>
+                                            <circle cx="20" cy="21" r="1"></circle>
+                                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                         </article>
                     <?php

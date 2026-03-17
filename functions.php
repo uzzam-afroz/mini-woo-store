@@ -181,3 +181,11 @@ function woosingle_ajax_get_cart_count() {
 }
 add_action( 'wp_ajax_woosingle_get_cart_count', 'woosingle_ajax_get_cart_count' );
 add_action( 'wp_ajax_nopriv_woosingle_get_cart_count', 'woosingle_ajax_get_cart_count' );
+
+/**
+ * Output modals on all pages
+ */
+function woosingle_output_modals() {
+    get_template_part( 'template-parts/modals' );
+}
+add_action( 'wp_footer', 'woosingle_output_modals' );

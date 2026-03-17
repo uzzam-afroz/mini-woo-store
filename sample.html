@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Boldo - Landing Page</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Work+Sans:wght@400;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            /* CSS Variables & Reset */
+            :root {
+                --primary-dark: #0a2640;
+                --primary-green: #65e4a3;
+                --primary-green-hover: #52c98d;
+                --text-gray: #777777;
+                --text-light: #f1f1f1;
+                --bg-light: #f4f6f6;
+                --white: #ffffff;
+                --black: #000000;
+
+                --font-manrope: "Manrope", sans-serif;
+                --font-open: "Open Sans", sans-serif;
+                --font-work: "Work Sans", sans-serif;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: var(--font-open);
+                color: var(--black);
+                background-color: var(--white);
+                line-height: 1.5;
+                overflow-x: hidden;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            .font-manrope {
+                font-family: var(--font-manrope);
+            }
+
+            .font-work {
+                font-family: var(--font-work);
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+                transition: color 0.3s ease;
+            }
+
+            button {
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-family: inherit;
+                transition: all 0.3s ease;
+            }
+
+            ul {
+                list-style: none;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 2rem;
+                width: 100%;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem 2.5rem;
+                border-radius: 9999px;
+                font-weight: 700;
+                font-size: 1.125rem;
+                text-align: center;
+            }
+
+            .btn-primary {
+                background-color: var(--primary-green);
+                color: var(--primary-dark);
+                border: 2px solid #69e6a6;
+            }
+
+            .btn-primary:hover {
+                background-color: var(--primary-green-hover);
+            }
+
+            .btn-outline {
+                background-color: transparent;
+                color: var(--white);
+                border: 2px solid var(--white);
+            }
+
+            .btn-outline:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .btn-dark {
+                background-color: var(--primary-dark);
+                color: var(--white);
+                border: 2px solid var(--primary-dark);
+            }
+
+            .btn-dark:hover {
+                background-color: #123e66;
+            }
+
+            /* SECTION: HERO */
+            .hero {
+                background-color: var(--primary-dark);
+                position: relative;
+                padding-top: 12rem;
+                padding-bottom: 5rem;
+                overflow: hidden;
+            }
+
+            .hero-bg-circle {
+                position: absolute;
+                top: -50%;
+                right: -10%;
+                width: 1200px;
+                height: 1200px;
+                background-color: #1c3d5b;
+                border-radius: 50%;
+                z-index: 0;
+            }
+
+            .hero .container {
+                position: relative;
+                z-index: 10;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 3rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-content {
+                flex: 1;
+                min-width: 300px;
+                max-width: 600px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+                color: var(--white);
+                line-height: 1.2;
+                margin-bottom: 1.5rem;
+            }
+
+            @media (min-width: 1024px) {
+                .hero-title {
+                    font-size: 4rem;
+                }
+            }
+
+            .hero-desc {
+                font-size: 1.25rem;
+                color: var(--text-light);
+                margin-bottom: 2.5rem;
+                line-height: 1.6;
+            }
+
+            .hero-buttons {
+                display: flex;
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-graphics {
+                flex: 1;
+                min-width: 300px;
+                position: relative;
+                min-height: 500px;
+                display: none;
+            }
+
+            @media (min-width: 1024px) {
+                .hero-graphics {
+                    display: block;
+                }
+            }
+
+            /* Glassmorphism Cards */
+            .glass-card {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-radius: 1.25rem;
+                padding: 1.5rem;
+                position: absolute;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .glass-card-1 {
+                top: 10%;
+                left: 0;
+                width: 400px;
+            }
+
+            .glass-card-2 {
+                top: 55%;
+                left: 0;
+                width: 200px;
+            }
+
+            .glass-card-3 {
+                top: 45%;
+                left: 220px;
+                width: 250px;
+            }
+
+            /* Fake UI Elements */
+            .dots {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+            }
+            .dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+            .dot.red {
+                background-color: #fc5b00;
+            }
+            .dot.yellow {
+                background-color: #ecaa00;
+            }
+            .dot.green {
+                background-color: #009d10;
+            }
+
+            .bar-row {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 1.25rem;
+            }
+            .bar-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background-color: #95abbc;
+            }
+            .bar-line {
+                height: 10px;
+                border-radius: 10px;
+            }
+            .bar-line-1 {
+                width: 120px;
+                background-color: #8fb6d5;
+            }
+            .bar-line-2 {
+                width: 80px;
+                background-color: #0dbbfc;
+            }
+            .bar-line-3 {
+                flex: 1;
+                background-color: var(--white);
+            }
+            .bar-line-4 {
+                width: 180px;
+                background-color: var(--primary-green);
+            }
+            .bar-text {
+                color: var(--white);
+                font-size: 0.875rem;
+            }
+
+            .columns {
+                display: flex;
+                align-items: flex-end;
+                gap: 0.75rem;
+                height: 80px;
+                padding: 0 0.5rem;
+            }
+            .col-bar {
+                width: 12px;
+                border-radius: 12px;
+            }
+
+            /* Circular Chart SVG Setup */
+            .circle-chart {
+                width: 100px;
+                height: 100px;
+                position: relative;
+            }
+            .circle-chart svg {
+                width: 100%;
+                height: 100%;
+                transform: rotate(-90deg);
+            }
+            .circle-chart circle {
+                fill: transparent;
+                stroke-width: 16;
+            }
+
+            /* NAVBAR Elements */
+            .navbar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 2.5rem 0;
+                z-index: 50;
+            }
+            .nav-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .nav-logo {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 2.25rem;
+                font-weight: 700;
+                color: var(--white);
+            }
+            .nav-logo-icon {
+                position: relative;
+                width: 36px;
+                height: 36px;
+            }
+            .nav-logo-icon div {
+                position: absolute;
+                background-color: var(--primary-green);
+                border-top-right-radius: 12px;
+                border-bottom-right-radius: 12px;
+            }
+            .nav-logo-icon div:nth-child(1) {
+                left: 0;
+                bottom: 5%;
+                top: 55%;
+                right: 20%;
+            }
+            .nav-logo-icon div:nth-child(2) {
+                left: 0;
+                top: 15%;
+                bottom: 50%;
+                right: 35%;
+            }
+
+            .nav-links {
+                display: none;
+                align-items: center;
+                gap: 2.5rem;
+            }
+            @media (min-width: 768px) {
+                .nav-links {
+                    display: flex;
+                }
+            }
+            .nav-links a {
+                color: var(--white);
+                font-weight: 600;
+            }
+            .nav-links a:hover {
+                color: #ccc;
+            }
+            .btn-login {
+                background-color: var(--white);
+                color: var(--primary-dark);
+                padding: 0.5rem 2rem;
+                border-radius: 9999px;
+                font-weight: 700;
+            }
+
+            /* LOGO WALL */
+            .logo-wall {
+                background-color: var(--primary-dark);
+                padding-bottom: 6rem;
+                overflow: hidden;
+                position: relative;
+            }
+            .logo-wall-fade {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 33%;
+                background: linear-gradient(to left, var(--primary-dark), transparent);
+                z-index: 10;
+                pointer-events: none;
+            }
+            .logo-track {
+                display: flex;
+                align-items: center;
+                gap: 5rem;
+                opacity: 0.7;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+                scrollbar-width: none; /* Firefox */
+            }
+            .logo-track::-webkit-scrollbar {
+                display: none;
+            }
+            .partner-logo {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--white);
+                white-space: nowrap;
+            }
+
+            /* PRODUCTS */
+            .products {
+                padding: 6rem 0;
+            }
+            .section-header {
+                text-align: center;
+                max-width: 800px;
+                margin: 0 auto 5rem;
+            }
+            .section-subtitle {
+                font-size: 1.25rem;
+                color: var(--text-gray);
+                margin-bottom: 0.75rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            @media (min-width: 768px) {
+                .section-title {
+                    font-size: 3rem;
+                }
+            }
+
+            .carousel-wrapper {
+                position: relative;
+            }
+            .carousel-nav {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 48px;
+                height: 48px;
+                background: var(--white);
+                border-radius: 50%;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10;
+                cursor: pointer;
+            }
+            .carousel-nav.prev {
+                left: -24px;
+            }
+            .carousel-nav.next {
+                right: -24px;
+            }
+            @media (min-width: 1024px) {
+                .carousel-nav.prev {
+                    left: -60px;
+                }
+                .carousel-nav.next {
+                    right: -60px;
+                }
+            }
+
+            .product-list {
+                display: flex;
+                gap: 2rem;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 2rem;
+                scrollbar-width: none;
+            }
+            .product-list::-webkit-scrollbar {
+                display: none;
+            }
+
+            .product-card {
+                min-width: 300px;
+                background: var(--bg-light);
+                border-radius: 1.5rem;
+                scroll-snap-align: start;
+                flex-shrink: 0;
+                position: relative;
+                cursor: pointer;
+                transition: box-shadow 0.3s ease;
+            }
+            .product-card:hover {
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+            .product-img {
+                width: 100%;
+                height: 220px;
+                border-radius: 1.5rem 1.5rem 0 0;
+                overflow: hidden;
+            }
+            .product-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+            .product-card:hover .product-img img {
+                transform: scale(1.05);
+            }
+            .product-info {
+                padding: 2rem;
+            }
+            .product-title {
+                font-size: 1.5rem;
+                margin-bottom: 0.75rem;
+            }
+            .product-desc {
+                color: var(--text-gray);
+                font-size: 1.25rem;
+                margin-bottom: 2rem;
+            }
+            .product-action {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                border-bottom: 1px solid var(--primary-dark);
+                padding-bottom: 0.5rem;
+                font-weight: 700;
+                font-size: 1.25rem;
+                color: var(--primary-dark);
+                width: max-content;
+            }
+            .floating-cart {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                width: 40px;
+                height: 40px;
+                background: var(--white);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            /* FEATURES */
+            .features {
+                padding: 6rem 0;
+                overflow: hidden;
+            }
+            .feature-block {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4rem;
+                margin-bottom: 8rem;
+            }
+            @media (min-width: 1024px) {
+                .feature-block {
+                    flex-direction: row;
+                    gap: 6rem;
+                }
+                .feature-block.reverse {
+                    flex-direction: row-reverse;
+                }
+            }
+            .feature-visual {
+                flex: 1;
+                width: 100%;
+                position: relative;
+            }
+            .feature-img-wrapper {
+                border-radius: 2rem;
+                overflow: hidden;
+                aspect-ratio: 4 / 5;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            .feature-img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .feature-widget {
+                position: absolute;
+                bottom: -2.5rem;
+                background: var(--white);
+                padding: 2rem;
+                border-radius: 1.5rem;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+                z-index: 10;
+            }
+            .widget-left {
+                right: 0;
+                width: 250px;
+            }
+            .widget-right {
+                left: 0;
+                width: 280px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            @media (min-width: 768px) {
+                .widget-left {
+                    right: 2rem;
+                }
+                .widget-right {
+                    left: 1rem;
+                }
+            }
+
+            .feature-content {
+                flex: 1;
+                width: 100%;
+            }
+            .feature-heading {
+                font-size: 2.5rem;
+                line-height: 1.2;
+                margin-bottom: 3rem;
+            }
+            @media (min-width: 1024px) {
+                .feature-heading {
+                    font-size: 3rem;
+                }
+            }
+            .feature-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-bottom: 3rem;
+            }
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+                font-size: 1.25rem;
+            }
+            .check-icon {
+                width: 32px;
+                height: 32px;
+                background-color: var(--primary-dark);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--white);
+                flex-shrink: 0;
+            }
+
+            /* Accordion items */
+            .accordion-item {
+                background: var(--white);
+                border-radius: 0.5rem;
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+            .accordion-item:hover {
+                background: var(--bg-light);
+            }
+            .accordion-item.active {
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+                background: var(--white);
+                border: 1px solid #f1f1f1;
+            }
+            .accordion-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .accordion-title-wrap {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            .accordion-title {
+                font-weight: 600;
+                font-size: 1.25rem;
+            }
+            .accordion-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .accordion-item.active .accordion-icon {
+                background: var(--primary-dark);
+                color: var(--white);
+                transform: rotate(180deg);
+            }
+            .accordion-body {
+                display: none;
+                padding-top: 1rem;
+                padding-left: 3rem;
+                color: var(--black);
+                font-size: 1.125rem;
+            }
+            .accordion-item.active .accordion-body {
+                display: block;
+            }
+
+            /* CTA SECTION */
+            .cta {
+                padding: 6rem 0;
+            }
+            .cta-box {
+                background-color: var(--primary-dark);
+                border-radius: 1rem;
+                padding: 5rem 2rem;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .cta-circle {
+                position: absolute;
+                top: -100%;
+                right: -10%;
+                width: 600px;
+                height: 600px;
+                background-color: #1c3d5b;
+                border-radius: 50%;
+                z-index: 0;
+                opacity: 0.8;
+            }
+            .cta-content {
+                position: relative;
+                z-index: 10;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+            .cta-title {
+                color: var(--white);
+                font-size: 2.5rem;
+                line-height: 1.2;
+                margin-bottom: 3rem;
+            }
+            @media (min-width: 768px) {
+                .cta-title {
+                    font-size: 3rem;
+                }
+            }
+            .cta-form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            @media (min-width: 640px) {
+                .cta-form {
+                    flex-direction: row;
+                }
+            }
+            .cta-input {
+                flex: 1;
+                height: 56px;
+                border-radius: 9999px;
+                padding: 0 2rem;
+                border: none;
+                font-size: 1.125rem;
+                font-family: var(--font-open);
+            }
+            .cta-input:focus {
+                outline: none;
+                box-shadow: 0 0 0 3px var(--primary-green);
+            }
+            .cta-btn {
+                height: 56px;
+                padding: 0 3rem;
+                border-radius: 9999px;
+                background: var(--primary-green);
+                color: var(--primary-dark);
+                font-weight: 700;
+                font-size: 1.25rem;
+                border: none;
+            }
+
+            /* FOOTER */
+            .footer {
+                padding: 4rem 0 6rem;
+            }
+            .footer-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            @media (min-width: 768px) {
+                .footer-grid {
+                    grid-template-columns: 2fr 3fr;
+                }
+            }
+            .footer-brand {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .footer-logo {
+                color: var(--primary-dark);
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 2.5rem;
+                font-weight: 700;
+                font-family: var(--font-manrope);
+            }
+            .footer-logo-icon div {
+                background-color: var(--primary-dark);
+            }
+            .footer-text {
+                color: var(--text-gray);
+                max-width: 300px;
+            }
+            .footer-links-wrapper {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            @media (min-width: 640px) {
+                .footer-links-wrapper {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            .footer-col h4 {
+                font-size: 1.25rem;
+                margin-bottom: 2rem;
+            }
+            .footer-col ul {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-col a {
+                color: var(--text-gray);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .footer-col a:hover {
+                color: var(--primary-dark);
+            }
+            .badge {
+                background: var(--primary-green);
+                color: var(--primary-dark);
+                font-size: 0.8125rem;
+                font-weight: 700;
+                padding: 0.125rem 0.75rem;
+                border-radius: 9999px;
+            }
+
+            /* Utility Icons (SVG replacements) */
+            .icon-feather,
+            .icon-eye,
+            .icon-sun,
+            .icon-cart,
+            .icon-arrow {
+                width: 24px;
+                height: 24px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="#" class="nav-logo font-manrope">
+                    <div class="nav-logo-icon">
+                        <div></div>
+                        <div></div>
+                    </div>
+                    Logo
+                </a>
+                <div class="nav-links">
+                    <a href="#">Product</a>
+                    <a href="#">Services</a>
+                    <a href="#">About</a>
+                    <button class="btn-login">Log In</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-bg-circle"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Lorem ipsum dolor sit amet consectetur</h1>
+                    <p class="hero-desc">
+                        Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">CTA Button</button>
+                        <button class="btn btn-outline">Explore</button>
+                    </div>
+                </div>
+
+                <div class="hero-graphics">
+                    <!-- Floating Glass Card 1 -->
+                    <div class="glass-card glass-card-1">
+                        <div class="dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-icon"></div>
+                            <div class="bar-line bar-line-1"></div>
+                            <span class="bar-text">80%</span>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-icon"></div>
+                            <div class="bar-line bar-line-2"></div>
+                            <span class="bar-text">30%</span>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-icon"></div>
+                            <div class="bar-line bar-line-3"></div>
+                            <span class="bar-text">100%</span>
+                        </div>
+                        <div class="bar-row" style="margin-bottom: 0">
+                            <div class="bar-icon"></div>
+                            <div class="bar-line bar-line-4"></div>
+                            <span class="bar-text">75%</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass Card 2 -->
+                    <div class="glass-card glass-card-2">
+                        <div class="dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="columns">
+                            <div class="col-bar" style="height: 60%; background-color: #0dbbfc"></div>
+                            <div class="col-bar" style="height: 40%; background-color: #0dbbfc"></div>
+                            <div class="col-bar" style="height: 100%; background-color: #95abbc"></div>
+                            <div class="col-bar" style="height: 80%; background-color: #0dbbfc"></div>
+                            <div class="col-bar" style="height: 50%; background-color: #0dbbfc"></div>
+                            <div class="col-bar" style="height: 70%; background-color: #0dbbfc"></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass Card 3 -->
+                    <div class="glass-card glass-card-3">
+                        <div class="dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem; align-items: center">
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem; flex: 1">
+                                <div class="bar-line" style="width: 40px; background-color: #95abbc"></div>
+                                <div class="bar-line" style="width: 60px; background-color: #95abbc"></div>
+                                <div class="bar-line" style="width: 50px; background-color: #95abbc"></div>
+                            </div>
+                            <div class="circle-chart">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#0a2640"></circle>
+                                    <circle cx="50" cy="50" r="40" stroke="#0dbbfc" stroke-dasharray="251.2" stroke-dashoffset="180"></circle>
+                                    <circle
+                                        cx="50"
+                                        cy="50"
+                                        r="40"
+                                        stroke="#69e6a6"
+                                        stroke-dasharray="251.2"
+                                        stroke-dashoffset="200"
+                                        transform="rotate(90 50 50)"
+                                    ></circle>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- LOGO WALL -->
+        <section class="logo-wall">
+            <div class="logo-wall-fade"></div>
+            <div class="container">
+                <div class="logo-track">
+                    <div class="partner-logo">Logo</div>
+                    <div class="partner-logo">
+                        <div
+                            style="
+                                width: 32px;
+                                height: 32px;
+                                background: white;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            "
+                        >
+                            <div style="width: 16px; height: 16px; background: #0a2640; border-radius: 0 16px 0 16px"></div>
+                        </div>
+                        <span class="font-work">Logo2</span>
+                    </div>
+                    <div class="partner-logo">Logo</div>
+                    <div class="partner-logo">
+                        <div
+                            style="
+                                width: 32px;
+                                height: 32px;
+                                background: white;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            "
+                        >
+                            <div style="width: 16px; height: 16px; background: #0a2640; border-radius: 0 16px 0 16px"></div>
+                        </div>
+                        <span class="font-work">Logo2</span>
+                    </div>
+                    <div class="partner-logo font-manrope">Boldo</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-subtitle">Our Products</p>
+                    <h2 class="section-title">Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore</h2>
+                </div>
+
+                <div class="carousel-wrapper">
+                    <div class="carousel-nav prev">
+                        <svg class="icon-arrow" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </div>
+                    <div class="carousel-nav next">
+                        <svg class="icon-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+
+                    <div class="product-list">
+                        <!-- Card 1 -->
+                        <div class="product-card">
+                            <div class="floating-cart">
+                                <svg class="icon-cart" viewBox="0 0 24 24" style="width: 20px; height: 20px; color: #0a2640">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                            </div>
+                            <div class="product-img">
+                                <img
+                                    src="https://images.unsplash.com/photo-1627827963179-a8bb14121eb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBncmFwaHxlbnwxfHx8fDE3NzM3NDA4MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                                    alt="Product 1"
+                                />
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Cool feature title</h3>
+                                <p class="product-desc">Learning curve network effects return on investment.</p>
+                                <div class="product-action">
+                                    <span>Add to cart</span>
+                                    <svg class="icon-arrow" viewBox="0 0 24 24">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="product-card">
+                            <div class="floating-cart">
+                                <svg class="icon-cart" viewBox="0 0 24 24" style="width: 20px; height: 20px; color: #0a2640">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                            </div>
+                            <div class="product-img">
+                                <img
+                                    src="https://images.unsplash.com/photo-1748346918817-0b1b6b2f9bab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB0ZWFtfGVufDF8fHx8MTc3MzY2NzM2NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                                    alt="Product 2"
+                                />
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Cool feature title</h3>
+                                <p class="product-desc">Learning curve network effects return on investment.</p>
+                                <div class="product-action">
+                                    <span>Add to cart</span>
+                                    <svg class="icon-arrow" viewBox="0 0 24 24">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="product-card">
+                            <div class="floating-cart">
+                                <svg class="icon-cart" viewBox="0 0 24 24" style="width: 20px; height: 20px; color: #0a2640">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                            </div>
+                            <div class="product-img">
+                                <img
+                                    src="https://images.unsplash.com/photo-1744473119469-905016183836?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBjaGFydHxlbnwxfHx8fDE3NzM3NDA4NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                                    alt="Product 3"
+                                />
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Cool feature title</h3>
+                                <p class="product-desc">Learning curve network effects return on investment.</p>
+                                <div class="product-action">
+                                    <span>Add to cart</span>
+                                    <svg class="icon-arrow" viewBox="0 0 24 24">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <div class="container">
+                <!-- Feature 1 -->
+                <div class="feature-block">
+                    <div class="feature-visual">
+                        <div class="feature-img-wrapper">
+                            <img
+                                src="https://images.unsplash.com/photo-1748346918817-0b1b6b2f9bab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB0ZWFtfGVufDF8fHx8MTc3MzY2NzM2NXww&ixlib=rb-4.1.0&q=80&w=1080"
+                                alt="Team"
+                            />
+                        </div>
+                        <div class="feature-widget widget-left">
+                            <div class="columns" style="height: 100px; margin-bottom: 1rem">
+                                <div class="col-bar" style="height: 60%; background-color: #0dbbfc; width: 16px"></div>
+                                <div class="col-bar" style="height: 40%; background-color: #0dbbfc; width: 16px"></div>
+                                <div class="col-bar" style="height: 100%; background-color: #0a2640; width: 16px"></div>
+                                <div class="col-bar" style="height: 80%; background-color: #0dbbfc; width: 16px"></div>
+                                <div class="col-bar" style="height: 50%; background-color: #0dbbfc; width: 16px"></div>
+                                <div class="col-bar" style="height: 70%; background-color: #0dbbfc; width: 16px"></div>
+                            </div>
+                            <h4 style="font-size: 2rem; color: #0a2640; font-family: var(--font-manrope); line-height: 1">30%</h4>
+                            <p style="color: #0a2640">More income in June</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-content">
+                        <h2 class="feature-heading">We connect our customers with the best, and help them keep up-and stay open.</h2>
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <div class="check-icon">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="16"
+                                        height="16"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                We connect our customers with the best.
+                            </li>
+                            <li class="feature-item">
+                                <div class="check-icon">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="16"
+                                        height="16"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                Advisor success customer launch party.
+                            </li>
+                            <li class="feature-item">
+                                <div class="check-icon">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="16"
+                                        height="16"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                Business-to-consumer long tail.
+                            </li>
+                        </ul>
+                        <button class="btn btn-dark">Start now</button>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-block reverse">
+                    <div class="feature-visual">
+                        <div class="feature-img-wrapper">
+                            <img
+                                src="https://images.unsplash.com/photo-1744473119469-905016183836?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBjaGFydHxlbnwxfHx8fDE3NzM3NDA4NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                                alt="Charts"
+                            />
+                        </div>
+                        <div class="feature-widget widget-right">
+                            <div class="circle-chart" style="width: 120px; height: 120px; margin-bottom: 1.5rem">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#0a2640"></circle>
+                                    <circle cx="50" cy="50" r="40" stroke="#0dbbfc" stroke-dasharray="251.2" stroke-dashoffset="160"></circle>
+                                    <circle
+                                        cx="50"
+                                        cy="50"
+                                        r="40"
+                                        stroke="#69e6a6"
+                                        stroke-dasharray="251.2"
+                                        stroke-dashoffset="210"
+                                        transform="rotate(120 50 50)"
+                                    ></circle>
+                                </svg>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%">
+                                <div style="display: flex; align-items: center; gap: 0.75rem">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background: #0dbbfc"></div>
+                                    <span style="font-size: 0.875rem; font-family: var(--font-manrope)">35% - Agile Development</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.75rem">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background: #69e6a6"></div>
+                                    <span style="font-size: 0.875rem; font-family: var(--font-manrope)">30% - Investor bandwidth</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.75rem">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background: #c4c4c4"></div>
+                                    <span style="font-size: 0.875rem; font-family: var(--font-manrope)">35% - A/B testing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-content">
+                        <h2 class="feature-heading">We connect our customers with the best, and help them keep up-and stay open.</h2>
+
+                        <div class="accordion">
+                            <div class="accordion-item active">
+                                <div class="accordion-header">
+                                    <div class="accordion-title-wrap">
+                                        <svg class="icon-feather" style="color: var(--primary-dark)" viewBox="0 0 24 24">
+                                            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                                            <line x1="16" y1="8" x2="2" y2="22"></line>
+                                            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                                        </svg>
+                                        <span class="accordion-title">We connect our customers with the best.</span>
+                                    </div>
+                                    <div class="accordion-icon">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="accordion-body">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hendrerit non viverra massa a nisl sit nibh non. Ut
+                                    nullam in sed mauris quam tellus, at at aliquam.
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title-wrap">
+                                        <svg class="icon-eye" style="color: var(--primary-dark)" viewBox="0 0 24 24">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        <span class="accordion-title">Advisor success customer launch party.</span>
+                                    </div>
+                                    <div class="accordion-icon" style="color: #999">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title-wrap">
+                                        <svg class="icon-sun" style="color: var(--primary-dark)" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="5"></circle>
+                                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                        </svg>
+                                        <span class="accordion-title">Business-to-consumer long tail.</span>
+                                    </div>
+                                    <div class="accordion-icon" style="color: #999">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <div class="cta-circle"></div>
+                    <div class="cta-content">
+                        <h2 class="cta-title">An enterprise template to ramp up your company website</h2>
+                        <form class="cta-form" onsubmit="event.preventDefault()">
+                            <input type="email" class="cta-input" placeholder="Your email address" required />
+                            <button type="submit" class="cta-btn">Start now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <div class="nav-logo-icon footer-logo-icon">
+                            <div></div>
+                            <div></div>
+                        </div>
+                        Logo
+                    </a>
+                    <p class="footer-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <p class="footer-text" style="margin-top: auto">All rights reserved.</p>
+                </div>
+
+                <div class="footer-links-wrapper">
+                    <div class="footer-col">
+                        <h4>Landings</h4>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">Products</a></li>
+                            <li><a href="#">Services</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li>
+                                <a href="#">Careers <span class="badge">Hiring!</span></a>
+                            </li>
+                            <li><a href="#">Services</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Products</a></li>
+                            <li><a href="#">Services</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Simple accordion interaction script
+            document.querySelectorAll(".accordion-item").forEach((item) => {
+                item.addEventListener("click", () => {
+                    // remove active from all
+                    document.querySelectorAll(".accordion-item").forEach((el) => {
+                        el.classList.remove("active");
+                    });
+                    // add active to clicked
+                    item.classList.add("active");
+                });
+            });
+        </script>
+    </body>
+</html>

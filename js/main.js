@@ -32,6 +32,63 @@
         initFaqAccordion();
         initCartIcon();
         initAuthModal();
+        initAddToCartCards();
+    }
+
+    /**
+     * Add to Cart from Product Cards
+     */
+    function initAddToCartCards() {
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.js-add-to-cart');
+            if (!btn) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const productId = btn.dataset.productId;
+            const originalText = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = 'Adding...';
+
+            try {
+                const response = await fetch(ajaxUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'woosingle_add_to_cart',
+                        security: nonce,
+                        product_id: productId,
+                        quantity: 1
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showNotification(data.data.message, 'success');
+                    updateCartCount(data.data.cart_count);
+                    btn.innerHTML = 'Added!';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }, 1500);
+                } else {
+                    showNotification(data.data.message || 'Error adding to cart', 'error');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Add to cart error:', error);
+                showNotification('Error adding to cart', 'error');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
     }
 
     /**
@@ -117,7 +174,7 @@
     }
 
     /**
-     * Product Slider
+     * Product Slider - Scroll snap
      */
     function initProductSlider() {
         const track = document.getElementById('products-track');
@@ -128,30 +185,28 @@
 
         productCards = Array.from(track.querySelectorAll('.product-card'));
 
-        function updateSlidesPerView() {
-            const width = window.innerWidth;
-            if (width < 480) {
-                slidesPerView = 1;
-            } else if (width < 768) {
-                slidesPerView = 2;
-            } else if (width < 1024) {
-                slidesPerView = 3;
-            } else {
-                slidesPerView = 4;
+        function getCardWidth() {
+            if (productCards[0]) {
+                const style = window.getComputedStyle(track);
+                const gap = parseInt(style.gap) || 32;
+                return productCards[0].offsetWidth + gap;
             }
+            return track.offsetWidth;
         }
 
         function slide(direction) {
-            const cardWidth = productCards[0] ? productCards[0].offsetWidth + 20 : 300;
-            const maxSlide = Math.max(0, productCards.length - slidesPerView);
+            const cardWidth = getCardWidth();
+            const currentScroll = track.scrollLeft;
+            const viewportWidth = track.clientWidth - 100;
+            const maxScroll = track.scrollWidth - viewportWidth;
 
             if (direction === 'next') {
-                currentSlide = Math.min(currentSlide + 1, maxSlide);
+                const nextScroll = Math.min(currentScroll + cardWidth, maxScroll);
+                track.scrollTo({ left: nextScroll, behavior: 'smooth' });
             } else {
-                currentSlide = Math.max(currentSlide - 1, 0);
+                const prevScroll = Math.max(currentScroll - cardWidth, 0);
+                track.scrollTo({ left: prevScroll, behavior: 'smooth' });
             }
-
-            track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
         }
 
         if (prevBtn) {
@@ -161,13 +216,6 @@
         if (nextBtn) {
             nextBtn.addEventListener('click', () => slide('next'));
         }
-
-        updateSlidesPerView();
-        window.addEventListener('resize', () => {
-            updateSlidesPerView();
-            currentSlide = 0;
-            track.style.transform = 'translateX(0)';
-        });
     }
 
     /**
