@@ -33,6 +33,135 @@
         initCartIcon();
         initAuthModal();
         initAddToCartCards();
+        initContentModal();
+    }
+
+    /**
+     * Flying to Cart Animation
+     */
+    function flyToCart(sourceElement) {
+        const cartIcon = document.getElementById('header-cart');
+        if (!cartIcon || !sourceElement) return;
+
+        // Get the image from source
+        const sourceImg = sourceElement.querySelector('img') || sourceElement.closest('.product-card').querySelector('img');
+        if (!sourceImg) return;
+
+        // Create flying clone
+        const clone = document.createElement('div');
+        clone.className = 'flying-to-cart';
+        
+        const img = document.createElement('img');
+        img.src = sourceImg.src;
+        img.alt = sourceImg.alt;
+        clone.appendChild(img);
+        
+        document.body.appendChild(clone);
+
+        // Get positions
+        const sourceRect = sourceImg.getBoundingClientRect();
+        const cartRect = cartIcon.getBoundingClientRect();
+
+        // Starting position
+        clone.style.left = sourceRect.left + 'px';
+        clone.style.top = sourceRect.top + 'px';
+        clone.style.width = sourceRect.width + 'px';
+        clone.style.height = sourceRect.height + 'px';
+
+        // Force reflow
+        clone.offsetHeight;
+
+        // Animate to cart
+        const deltaX = cartRect.left + (cartRect.width / 2) - (sourceRect.left + sourceRect.width / 2);
+        const deltaY = cartRect.top + (cartRect.height / 2) - (sourceRect.top + sourceRect.height / 2);
+
+        clone.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        clone.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.2)`;
+        clone.style.opacity = '0';
+
+        // Cart bounce animation
+        setTimeout(() => {
+            cartIcon.classList.add('cart-bounce');
+            setTimeout(() => {
+                cartIcon.classList.remove('cart-bounce');
+            }, 400);
+        }, 500);
+
+        // Remove clone after animation
+        setTimeout(() => {
+            if (clone.parentNode) {
+                clone.parentNode.removeChild(clone);
+            }
+        }, 700);
+    }
+
+    /**
+     * Content Modal (Pages, Case Studies, etc.)
+     */
+    function initContentModal() {
+        const modal = document.getElementById('content-modal');
+        const modalBody = document.getElementById('content-modal-body');
+        const closeBtn = modal ? modal.querySelector('.modal__close') : null;
+
+        if (!modal) return;
+
+        // Click handler for content modal triggers
+        document.addEventListener('click', async (e) => {
+            const trigger = e.target.closest('.js-content-modal');
+            if (!trigger) return;
+
+            e.preventDefault();
+
+            const contentType = trigger.dataset.contentType;
+            const contentId = trigger.dataset.contentId;
+
+            modal.classList.add('modal--active');
+            body.style.overflow = 'hidden';
+            modalBody.innerHTML = '<div class="loading"></div>';
+
+            try {
+                const response = await fetch(ajaxUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'woosingle_get_content_modal',
+                        security: nonce,
+                        type: contentType,
+                        id: contentId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    modalBody.innerHTML = data.data.html;
+                } else {
+                    modalBody.innerHTML = '<p class="error">' + (data.data.message || 'Error loading content') + '</p>';
+                }
+            } catch (error) {
+                console.error('Content load error:', error);
+                modalBody.innerHTML = '<p class="error">Error loading content</p>';
+            }
+        });
+
+        // Close modal
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeContentModal);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeContentModal();
+            }
+        });
+
+        function closeContentModal() {
+            modal.classList.remove('modal--active');
+            body.style.overflow = '';
+        }
     }
 
     /**
@@ -73,6 +202,10 @@
                     showNotification(data.data.message, 'success');
                     updateCartCount(data.data.cart_count);
                     btn.innerHTML = 'Added!';
+                    
+                    // Fly animation
+                    flyToCart(btn.closest('.product-card'));
+                    
                     setTimeout(() => {
                         btn.innerHTML = originalText;
                         btn.disabled = false;
@@ -292,14 +425,30 @@
             const form = modalBody.querySelector('.product-quick-view__form');
             if (!form) return;
 
+            // Quantity buttons handler
+            const qtyBtns = modalBody.querySelectorAll('.js-modal-quantity');
+            qtyBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qtyDisplay = modalBody.querySelector('.quantity-value');
+                    let qty = parseInt(qtyDisplay.textContent, 10) || 1;
+                    const max = parseInt(qtyDisplay.dataset.max, 10) || 99;
+
+                    if (btn.dataset.action === 'increase' && qty < max) {
+                        qty++;
+                    } else if (btn.dataset.action === 'decrease' && qty > 1) {
+                        qty--;
+                    }
+                    qtyDisplay.textContent = qty;
+                });
+            });
+
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
                 const formData = new FormData(form);
                 const productId = formData.get('product_id');
-                const quantity = formData.get('quantity') || 1;
-
-                console.log('Add to cart - productId:', productId, 'quantity:', quantity);
+                const qtyDisplay = modalBody.querySelector('.quantity-value');
+                const quantity = parseInt(qtyDisplay.textContent, 10) || 1;
 
                 if (!productId) {
                     showNotification('Product not found. Please try again.', 'error');
@@ -323,11 +472,16 @@
 
                     const data = await response.json();
 
-                    console.log('Add to cart response:', data);
-
                     if (data.success) {
                         showNotification(data.data.message, 'success');
                         updateCartCount(data.data.cart_count);
+                        
+                        // Fly animation
+                        const productImage = modalBody.querySelector('.product-quick-view__image img');
+                        if (productImage) {
+                            flyToCart(productImage);
+                        }
+                        
                         closeModal();
                     } else {
                         showNotification(data.data.message || 'Error adding to cart', 'error');
@@ -346,8 +500,6 @@
     function initCartModal() {
         const cartBtn = document.getElementById('header-cart');
         const cartModal = document.getElementById('cart-modal');
-        const cartItems = document.getElementById('cart-items');
-        const cartTotal = document.getElementById('cart-total');
         const checkoutBtn = document.getElementById('checkout-btn');
         const closeBtn = cartModal ? cartModal.querySelector('.modal__close') : null;
 
@@ -388,66 +540,125 @@
             cartModal.classList.remove('modal--active');
             body.style.overflow = '';
         }
+    }
 
-        async function loadCart() {
-            try {
-                const response = await fetch(ajaxUrl, {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: new URLSearchParams({
-                        action: 'woosingle_get_cart',
-                        security: nonce
-                    })
-                });
+    /**
+     * Load Cart - Global function
+     */
+    async function loadCart() {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        
+        if (!cartItems || !cartTotal) return;
 
-                const data = await response.json();
-
-                if (data.success) {
-                    cartItems.innerHTML = data.data.html;
-                    cartTotal.innerHTML = data.data.total;
-                    initRemoveButtons();
-                }
-            } catch (error) {
-                cartItems.innerHTML = '<p>Error loading cart</p>';
-            }
-        }
-
-        function initRemoveButtons() {
-            const removeBtns = cartItems.querySelectorAll('.js-remove-from-cart');
-            removeBtns.forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const cartKey = btn.dataset.cartKey;
-
-                    try {
-                        const response = await fetch(ajaxUrl, {
-                            method: 'POST',
-                            credentials: 'same-origin',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: new URLSearchParams({
-                                action: 'woosingle_remove_from_cart',
-                                security: nonce,
-                                cart_key: cartKey
-                            })
-                        });
-
-                        const data = await response.json();
-
-                        if (data.success) {
-                            showNotification(data.data.message, 'success');
-                            updateCartCount(data.data.cart_count);
-                            await loadCart();
-                        }
-                    } catch (error) {
-                        showNotification('Error removing item', 'error');
-                    }
-                });
+        try {
+            const response = await fetch(ajaxUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    action: 'woosingle_get_cart',
+                    security: nonce
+                })
             });
+
+            const data = await response.json();
+
+            if (data.success) {
+                cartItems.innerHTML = data.data.html;
+                cartTotal.innerHTML = data.data.total;
+                initRemoveButtons();
+                initQuantityButtons();
+            }
+        } catch (error) {
+            cartItems.innerHTML = '<p>Error loading cart</p>';
         }
+    }
+
+    function initRemoveButtons() {
+        const removeBtns = document.querySelectorAll('.js-remove-from-cart');
+        removeBtns.forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const cartKey = btn.dataset.cartKey;
+
+                try {
+                    const response = await fetch(ajaxUrl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            action: 'woosingle_remove_from_cart',
+                            security: nonce,
+                            cart_key: cartKey
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showNotification(data.data.message, 'success');
+                        updateCartCount(data.data.cart_count);
+                        await loadCart();
+                    }
+                } catch (error) {
+                    showNotification('Error removing item', 'error');
+                }
+            });
+        });
+    }
+
+    /**
+     * Initialize quantity update buttons
+     */
+    function initQuantityButtons() {
+        const qtyBtns = document.querySelectorAll('.js-quantity-update');
+        qtyBtns.forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const cartKey = btn.dataset.cartKey;
+                const action = btn.dataset.action;
+                const qtySpan = btn.closest('.cart-modal__item-quantity').querySelector('.quantity-value');
+                let newQty = parseInt(qtySpan.textContent, 10);
+
+                if (action === 'increase') {
+                    newQty++;
+                } else if (action === 'decrease') {
+                    newQty--;
+                    if (newQty < 1) newQty = 0;
+                }
+
+                try {
+                    const response = await fetch(ajaxUrl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            action: 'woosingle_update_cart_quantity',
+                            security: nonce,
+                            cart_key: cartKey,
+                            quantity: newQty
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        if (newQty <= 0) {
+                            showNotification(data.data.message, 'success');
+                        }
+                        updateCartCount(data.data.cart_count);
+                        await loadCart();
+                    }
+                } catch (error) {
+                    showNotification('Error updating quantity', 'error');
+                }
+            });
+        });
     }
 
     /**

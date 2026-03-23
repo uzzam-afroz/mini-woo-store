@@ -23,7 +23,7 @@ $case_studies = new WP_Query( array(
         <div class="case-studies__grid">
             <?php if ( $case_studies->have_posts() ) : ?>
                 <?php while ( $case_studies->have_posts() ) : $case_studies->the_post(); ?>
-                    <article class="case-study-card">
+                    <article class="case-study-card js-content-modal" data-content-type="case_study" data-content-id="<?php the_ID(); ?>">
                         <div class="case-study-card__image-wrapper">
                             <?php if ( has_post_thumbnail() ) : ?>
                                 <?php the_post_thumbnail( 'medium_large', array( 'class' => 'case-study-card__image' ) ); ?>
@@ -42,20 +42,18 @@ $case_studies = new WP_Query( array(
 
                         <div class="case-study-card__content">
                             <h3 class="case-study-card__title">
-                                <a href="<?php the_permalink(); ?>">
-                                    <?php the_title(); ?>
-                                </a>
+                                <?php the_title(); ?>
                             </h3>
                             <p class="case-study-card__excerpt">
                                 <?php echo esc_html( get_the_excerpt() ); ?>
                             </p>
-                            <a href="<?php the_permalink(); ?>" class="case-study-card__link">
+                            <span class="case-study-card__link">
                                 <?php esc_html_e( 'Read More', 'woosingle' ); ?>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
                                     <polyline points="12 5 19 12 12 19"></polyline>
                                 </svg>
-                            </a>
+                            </span>
                         </div>
                     </article>
                 <?php endwhile; ?>
